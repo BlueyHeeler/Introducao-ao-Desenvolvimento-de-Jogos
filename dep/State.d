@@ -127,7 +127,14 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
  /usr/include/c++/16/bits/basic_string.tcc include/Component.h \
- include/Rect.h include/Music.h include/SDL_include.h \
+ include/Rect.h include/Vec2.h /usr/include/c++/16/cmath \
+ /usr/include/math.h /usr/include/bits/math-vector.h \
+ /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h include/Music.h include/SDL_include.h \
  /usr/include/SDL2/SDL_mixer.h /usr/include/SDL2/SDL_stdinc.h \
  /usr/include/SDL2/SDL_config.h /usr/include/SDL2/SDL_platform.h \
  /usr/include/SDL2/begin_code.h /usr/include/SDL2/close_code.h \
@@ -142,13 +149,6 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/c++/16/math.h \
- /usr/include/c++/16/cmath /usr/include/math.h \
- /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
- /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
- /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
- /usr/include/bits/mathcalls-helper-functions.h \
- /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
- /usr/include/bits/iscanonical.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h \
  /usr/include/SDL2/SDL_rwops.h /usr/include/SDL2/SDL_error.h \
  /usr/include/SDL2/SDL_audio.h /usr/include/SDL2/SDL_endian.h \
@@ -287,13 +287,14 @@ dep/State.d bin/State.o: src/State.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/hashtable.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/bits/enable_special_members.h include/Camera.h \
- include/Vec2.h include/TileMap.h include/TileSet.h include/Sprite.h \
+ include/TileMap.h include/TileSet.h include/Sprite.h \
  /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h include/TileSet.h \
  include/Zombie.h include/Sound.h include/Timer.h include/Character.h \
  /usr/include/c++/16/queue /usr/include/c++/16/deque \
  /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
  /usr/include/c++/16/bits/stl_heap.h /usr/include/c++/16/bits/stl_queue.h \
- include/PlayerController.h /usr/include/c++/16/algorithm \
+ include/PlayerController.h include/WaveSpawner.h include/Wave.h \
+ include/Collider.h include/Collision.h /usr/include/c++/16/algorithm \
  /usr/include/c++/16/bits/stl_algo.h \
  /usr/include/c++/16/bits/algorithmfwd.h \
  /usr/include/c++/16/bits/uniform_int_dist.h
@@ -492,6 +493,19 @@ include/GameObject.h:
 /usr/include/c++/16/bits/basic_string.tcc:
 include/Component.h:
 include/Rect.h:
+include/Vec2.h:
+/usr/include/c++/16/cmath:
+/usr/include/math.h:
+/usr/include/bits/math-vector.h:
+/usr/include/bits/libm-simd-decl-stubs.h:
+/usr/include/bits/flt-eval-method.h:
+/usr/include/bits/fp-logb.h:
+/usr/include/bits/fp-fast.h:
+/usr/include/bits/mathcalls-macros.h:
+/usr/include/bits/mathcalls-helper-functions.h:
+/usr/include/bits/mathcalls.h:
+/usr/include/bits/mathcalls-narrow.h:
+/usr/include/bits/iscanonical.h:
 include/Music.h:
 include/SDL_include.h:
 /usr/include/SDL2/SDL_mixer.h:
@@ -519,18 +533,6 @@ include/SDL_include.h:
 /usr/include/bits/stdint-uintn.h:
 /usr/include/bits/stdint-least.h:
 /usr/include/c++/16/math.h:
-/usr/include/c++/16/cmath:
-/usr/include/math.h:
-/usr/include/bits/math-vector.h:
-/usr/include/bits/libm-simd-decl-stubs.h:
-/usr/include/bits/flt-eval-method.h:
-/usr/include/bits/fp-logb.h:
-/usr/include/bits/fp-fast.h:
-/usr/include/bits/mathcalls-macros.h:
-/usr/include/bits/mathcalls-helper-functions.h:
-/usr/include/bits/mathcalls.h:
-/usr/include/bits/mathcalls-narrow.h:
-/usr/include/bits/iscanonical.h:
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h:
 /usr/include/SDL2/SDL_rwops.h:
 /usr/include/SDL2/SDL_error.h:
@@ -693,7 +695,6 @@ include/InputManager.h:
 /usr/include/c++/16/bits/hashtable_policy.h:
 /usr/include/c++/16/bits/enable_special_members.h:
 include/Camera.h:
-include/Vec2.h:
 include/TileMap.h:
 include/TileSet.h:
 include/Sprite.h:
@@ -711,6 +712,10 @@ include/Character.h:
 /usr/include/c++/16/bits/stl_heap.h:
 /usr/include/c++/16/bits/stl_queue.h:
 include/PlayerController.h:
+include/WaveSpawner.h:
+include/Wave.h:
+include/Collider.h:
+include/Collision.h:
 /usr/include/c++/16/algorithm:
 /usr/include/c++/16/bits/stl_algo.h:
 /usr/include/c++/16/bits/algorithmfwd.h:

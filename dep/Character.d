@@ -129,9 +129,14 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/include/c++/16/bits/atomic_base.h \
  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
  /usr/include/c++/16/backward/auto_ptr.h include/Component.h \
- include/Vec2.h include/Timer.h include/GameObject.h include/Rect.h \
- include/SpriteRenderer.h include/Sprite.h include/SDL_include.h \
- /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
+ include/Vec2.h /usr/include/c++/16/cmath /usr/include/math.h \
+ /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h include/Timer.h include/Sound.h \
+ include/SDL_include.h /usr/include/SDL2/SDL_mixer.h \
  /usr/include/SDL2/SDL_stdinc.h /usr/include/SDL2/SDL_config.h \
  /usr/include/SDL2/SDL_platform.h /usr/include/SDL2/begin_code.h \
  /usr/include/SDL2/close_code.h /usr/include/SDL2/SDL_config_unix.h \
@@ -145,19 +150,15 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/c++/16/math.h \
- /usr/include/c++/16/cmath /usr/include/math.h \
- /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
- /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
- /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
- /usr/include/bits/mathcalls-helper-functions.h \
- /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
- /usr/include/bits/iscanonical.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h \
- /usr/include/SDL2/SDL_assert.h /usr/include/SDL2/SDL_atomic.h \
- /usr/include/SDL2/SDL_audio.h /usr/include/SDL2/SDL_error.h \
- /usr/include/SDL2/SDL_endian.h /usr/include/SDL2/SDL_mutex.h \
- /usr/include/SDL2/SDL_thread.h /usr/include/SDL2/SDL_rwops.h \
- /usr/include/SDL2/SDL_clipboard.h /usr/include/SDL2/SDL_cpuinfo.h \
+ /usr/include/SDL2/SDL_rwops.h /usr/include/SDL2/SDL_error.h \
+ /usr/include/SDL2/SDL_audio.h /usr/include/SDL2/SDL_endian.h \
+ /usr/include/SDL2/SDL_mutex.h /usr/include/SDL2/SDL_thread.h \
+ /usr/include/SDL2/SDL_atomic.h /usr/include/SDL2/SDL_version.h \
+ include/GameObject.h include/Rect.h include/SpriteRenderer.h \
+ include/Sprite.h /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
+ /usr/include/SDL2/SDL_assert.h /usr/include/SDL2/SDL_clipboard.h \
+ /usr/include/SDL2/SDL_cpuinfo.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/immintrin.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/x86gprintrin.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/ia32intrin.h \
@@ -282,16 +283,15 @@ dep/Character.d bin/Character.o: src/Character.cpp \
  /usr/include/SDL2/SDL_metal.h /usr/include/SDL2/SDL_power.h \
  /usr/include/SDL2/SDL_render.h /usr/include/SDL2/SDL_shape.h \
  /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
- /usr/include/SDL2/SDL_version.h /usr/include/SDL2/SDL_locale.h \
- /usr/include/SDL2/SDL_misc.h /usr/include/SDL2/SDL_image.h \
- /usr/include/SDL2/SDL.h include/Animator.h \
+ /usr/include/SDL2/SDL_locale.h /usr/include/SDL2/SDL_misc.h \
+ /usr/include/SDL2/SDL_image.h /usr/include/SDL2/SDL.h include/Animator.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
  /usr/include/c++/16/bits/hashtable.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/bits/enable_special_members.h include/Animation.h \
- include/Gun.h include/Sound.h /usr/include/SDL2/SDL_mixer.h \
- include/Game.h include/State.h include/Music.h
+ include/Collider.h include/Bullet.h include/Gun.h include/Game.h \
+ include/State.h include/Music.h include/Camera.h
 /usr/include/stdc-predef.h:
 include/Character.h:
 /usr/include/c++/16/string:
@@ -492,14 +492,22 @@ include/Character.h:
 /usr/include/c++/16/backward/auto_ptr.h:
 include/Component.h:
 include/Vec2.h:
+/usr/include/c++/16/cmath:
+/usr/include/math.h:
+/usr/include/bits/math-vector.h:
+/usr/include/bits/libm-simd-decl-stubs.h:
+/usr/include/bits/flt-eval-method.h:
+/usr/include/bits/fp-logb.h:
+/usr/include/bits/fp-fast.h:
+/usr/include/bits/mathcalls-macros.h:
+/usr/include/bits/mathcalls-helper-functions.h:
+/usr/include/bits/mathcalls.h:
+/usr/include/bits/mathcalls-narrow.h:
+/usr/include/bits/iscanonical.h:
 include/Timer.h:
-include/GameObject.h:
-include/Rect.h:
-include/SpriteRenderer.h:
-include/Sprite.h:
+include/Sound.h:
 include/SDL_include.h:
-/usr/include/SDL2/SDL.h:
-/usr/include/SDL2/SDL_main.h:
+/usr/include/SDL2/SDL_mixer.h:
 /usr/include/SDL2/SDL_stdinc.h:
 /usr/include/SDL2/SDL_config.h:
 /usr/include/SDL2/SDL_platform.h:
@@ -524,27 +532,22 @@ include/SDL_include.h:
 /usr/include/bits/stdint-uintn.h:
 /usr/include/bits/stdint-least.h:
 /usr/include/c++/16/math.h:
-/usr/include/c++/16/cmath:
-/usr/include/math.h:
-/usr/include/bits/math-vector.h:
-/usr/include/bits/libm-simd-decl-stubs.h:
-/usr/include/bits/flt-eval-method.h:
-/usr/include/bits/fp-logb.h:
-/usr/include/bits/fp-fast.h:
-/usr/include/bits/mathcalls-macros.h:
-/usr/include/bits/mathcalls-helper-functions.h:
-/usr/include/bits/mathcalls.h:
-/usr/include/bits/mathcalls-narrow.h:
-/usr/include/bits/iscanonical.h:
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h:
-/usr/include/SDL2/SDL_assert.h:
-/usr/include/SDL2/SDL_atomic.h:
-/usr/include/SDL2/SDL_audio.h:
+/usr/include/SDL2/SDL_rwops.h:
 /usr/include/SDL2/SDL_error.h:
+/usr/include/SDL2/SDL_audio.h:
 /usr/include/SDL2/SDL_endian.h:
 /usr/include/SDL2/SDL_mutex.h:
 /usr/include/SDL2/SDL_thread.h:
-/usr/include/SDL2/SDL_rwops.h:
+/usr/include/SDL2/SDL_atomic.h:
+/usr/include/SDL2/SDL_version.h:
+include/GameObject.h:
+include/Rect.h:
+include/SpriteRenderer.h:
+include/Sprite.h:
+/usr/include/SDL2/SDL.h:
+/usr/include/SDL2/SDL_main.h:
+/usr/include/SDL2/SDL_assert.h:
 /usr/include/SDL2/SDL_clipboard.h:
 /usr/include/SDL2/SDL_cpuinfo.h:
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/immintrin.h:
@@ -686,7 +689,6 @@ include/SDL_include.h:
 /usr/include/SDL2/SDL_shape.h:
 /usr/include/SDL2/SDL_system.h:
 /usr/include/SDL2/SDL_timer.h:
-/usr/include/SDL2/SDL_version.h:
 /usr/include/SDL2/SDL_locale.h:
 /usr/include/SDL2/SDL_misc.h:
 /usr/include/SDL2/SDL_image.h:
@@ -698,9 +700,10 @@ include/Animator.h:
 /usr/include/c++/16/bits/hashtable_policy.h:
 /usr/include/c++/16/bits/enable_special_members.h:
 include/Animation.h:
+include/Collider.h:
+include/Bullet.h:
 include/Gun.h:
-include/Sound.h:
-/usr/include/SDL2/SDL_mixer.h:
 include/Game.h:
 include/State.h:
 include/Music.h:
+include/Camera.h:

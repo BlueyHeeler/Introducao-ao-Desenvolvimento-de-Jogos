@@ -87,16 +87,18 @@ dep/Animator.d bin/Animator.o: src/Animator.cpp \
  /usr/include/bits/pthreadtypes-arch.h \
  /usr/include/bits/atomic_wide_counter.h /usr/include/bits/struct_mutex.h \
  /usr/include/bits/struct_rwlock.h /usr/include/alloca.h \
- /usr/include/bits/stdlib-float.h /usr/include/c++/16/bits/std_abs.h \
- /usr/include/c++/16/cstdio /usr/include/stdio.h \
- /usr/include/bits/types/__fpos_t.h /usr/include/bits/types/__fpos64_t.h \
+ /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-float.h \
+ /usr/include/c++/16/bits/std_abs.h /usr/include/c++/16/cstdio \
+ /usr/include/stdio.h /usr/include/bits/types/__fpos_t.h \
+ /usr/include/bits/types/__fpos64_t.h \
  /usr/include/bits/types/struct_FILE.h \
  /usr/include/bits/types/cookie_io_functions_t.h \
- /usr/include/bits/stdio_lim.h /usr/include/c++/16/cerrno \
- /usr/include/errno.h /usr/include/bits/errno.h \
- /usr/include/linux/errno.h /usr/include/asm/errno.h \
- /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
- /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
+ /usr/include/bits/stdio_lim.h /usr/include/bits/stdio.h \
+ /usr/include/c++/16/cerrno /usr/include/errno.h \
+ /usr/include/bits/errno.h /usr/include/linux/errno.h \
+ /usr/include/asm/errno.h /usr/include/asm-generic/errno.h \
+ /usr/include/asm-generic/errno-base.h /usr/include/bits/types/error_t.h \
+ /usr/include/c++/16/bits/charconv.h \
  /usr/include/c++/16/bits/basic_string.tcc include/Component.h \
  include/Animation.h include/SDL_include.h /usr/include/SDL2/SDL.h \
  /usr/include/SDL2/SDL_main.h /usr/include/SDL2/SDL_stdinc.h \
@@ -287,9 +289,9 @@ dep/Animator.d bin/Animator.o: src/Animator.cpp \
  /usr/include/c++/16/bits/shared_ptr_atomic.h \
  /usr/include/c++/16/bits/atomic_base.h \
  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/backward/auto_ptr.h include/Rect.h \
+ /usr/include/c++/16/backward/auto_ptr.h include/Rect.h include/Vec2.h \
  include/SpriteRenderer.h include/Sprite.h /usr/include/SDL2/SDL_image.h \
- /usr/include/SDL2/SDL.h include/Vec2.h
+ /usr/include/SDL2/SDL.h
 /usr/include/stdc-predef.h:
 include/Animator.h:
 /usr/include/c++/16/unordered_map:
@@ -413,6 +415,7 @@ include/Animator.h:
 /usr/include/bits/struct_mutex.h:
 /usr/include/bits/struct_rwlock.h:
 /usr/include/alloca.h:
+/usr/include/bits/stdlib-bsearch.h:
 /usr/include/bits/stdlib-float.h:
 /usr/include/c++/16/bits/std_abs.h:
 /usr/include/c++/16/cstdio:
@@ -422,6 +425,7 @@ include/Animator.h:
 /usr/include/bits/types/struct_FILE.h:
 /usr/include/bits/types/cookie_io_functions_t.h:
 /usr/include/bits/stdio_lim.h:
+/usr/include/bits/stdio.h:
 /usr/include/c++/16/cerrno:
 /usr/include/errno.h:
 /usr/include/bits/errno.h:
@@ -683,8 +687,8 @@ include/GameObject.h:
 /usr/include/c++/16/bits/atomic_lockfree_defines.h:
 /usr/include/c++/16/backward/auto_ptr.h:
 include/Rect.h:
+include/Vec2.h:
 include/SpriteRenderer.h:
 include/Sprite.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
-include/Vec2.h:

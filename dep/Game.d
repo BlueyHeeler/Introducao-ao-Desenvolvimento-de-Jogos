@@ -38,18 +38,19 @@ dep/Game.d bin/Game.o: src/Game.cpp /usr/include/stdc-predef.h \
  /usr/include/bits/types/FILE.h /usr/include/bits/types/struct_FILE.h \
  /usr/include/bits/types/cookie_io_functions_t.h \
  /usr/include/bits/stdio_lim.h /usr/include/bits/floatn.h \
- /usr/include/bits/floatn-common.h /usr/include/c++/16/stdlib.h \
- /usr/include/c++/16/cstdlib \
+ /usr/include/bits/floatn-common.h /usr/include/bits/stdio.h \
+ /usr/include/c++/16/stdlib.h /usr/include/c++/16/cstdlib \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/cpu_defines.h \
  /usr/include/stdlib.h /usr/include/bits/waitflags.h \
  /usr/include/bits/waitstatus.h /usr/include/bits/types/locale_t.h \
  /usr/include/bits/types/__locale_t.h /usr/include/alloca.h \
- /usr/include/bits/stdlib-float.h /usr/include/c++/16/bits/std_abs.h \
- /usr/include/string.h /usr/include/strings.h /usr/include/wchar.h \
- /usr/include/bits/wchar.h /usr/include/bits/types/wint_t.h \
- /usr/include/bits/types/mbstate_t.h /usr/include/inttypes.h \
+ /usr/include/bits/stdlib-bsearch.h /usr/include/bits/stdlib-float.h \
+ /usr/include/c++/16/bits/std_abs.h /usr/include/string.h \
+ /usr/include/strings.h /usr/include/wchar.h /usr/include/bits/wchar.h \
+ /usr/include/bits/types/wint_t.h /usr/include/bits/types/mbstate_t.h \
+ /usr/include/inttypes.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/ctype.h \
@@ -282,7 +283,7 @@ dep/Game.d bin/Game.o: src/Game.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/atomic_base.h \
  /usr/include/c++/16/bits/atomic_lockfree_defines.h \
  /usr/include/c++/16/backward/auto_ptr.h include/GameObject.h \
- include/Component.h include/Rect.h include/Music.h \
+ include/Component.h include/Rect.h include/Vec2.h include/Music.h \
  /usr/include/SDL2/SDL_mixer.h include/Resources.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -290,7 +291,7 @@ dep/Game.d bin/Game.o: src/Game.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/bits/enable_special_members.h include/InputManager.h \
  /usr/include/c++/16/stdexcept \
- /usr/include/c++/16/bits/stdexcept_except.h
+ /usr/include/c++/16/bits/stdexcept_except.h /usr/include/c++/16/ctime
 /usr/include/stdc-predef.h:
 include/Game.h:
 include/SDL_include.h:
@@ -360,6 +361,7 @@ include/SDL_include.h:
 /usr/include/bits/stdio_lim.h:
 /usr/include/bits/floatn.h:
 /usr/include/bits/floatn-common.h:
+/usr/include/bits/stdio.h:
 /usr/include/c++/16/stdlib.h:
 /usr/include/c++/16/cstdlib:
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h:
@@ -371,6 +373,7 @@ include/SDL_include.h:
 /usr/include/bits/types/locale_t.h:
 /usr/include/bits/types/__locale_t.h:
 /usr/include/alloca.h:
+/usr/include/bits/stdlib-bsearch.h:
 /usr/include/bits/stdlib-float.h:
 /usr/include/c++/16/bits/std_abs.h:
 /usr/include/string.h:
@@ -681,6 +684,7 @@ include/State.h:
 include/GameObject.h:
 include/Component.h:
 include/Rect.h:
+include/Vec2.h:
 include/Music.h:
 /usr/include/SDL2/SDL_mixer.h:
 include/Resources.h:
@@ -692,3 +696,4 @@ include/Resources.h:
 include/InputManager.h:
 /usr/include/c++/16/stdexcept:
 /usr/include/c++/16/bits/stdexcept_except.h:
+/usr/include/c++/16/ctime:

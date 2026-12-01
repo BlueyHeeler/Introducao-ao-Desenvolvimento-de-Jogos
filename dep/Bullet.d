@@ -88,8 +88,14 @@ dep/Bullet.d bin/Bullet.o: src/Bullet.cpp /usr/include/stdc-predef.h \
  /usr/include/c++/16/bits/functional_hash.h \
  /usr/include/c++/16/bits/hash_bytes.h \
  /usr/include/c++/16/bits/basic_string.tcc include/Vec2.h \
- include/GameObject.h /usr/include/c++/16/vector \
- /usr/include/c++/16/bits/stl_uninitialized.h \
+ /usr/include/c++/16/cmath /usr/include/math.h \
+ /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h include/GameObject.h \
+ /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/memory \
@@ -143,13 +149,6 @@ dep/Bullet.d bin/Bullet.o: src/Bullet.cpp /usr/include/stdc-predef.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h /usr/include/c++/16/math.h \
- /usr/include/c++/16/cmath /usr/include/math.h \
- /usr/include/bits/math-vector.h /usr/include/bits/libm-simd-decl-stubs.h \
- /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
- /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
- /usr/include/bits/mathcalls-helper-functions.h \
- /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
- /usr/include/bits/iscanonical.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h \
  /usr/include/SDL2/SDL_assert.h /usr/include/SDL2/SDL_atomic.h \
  /usr/include/SDL2/SDL_audio.h /usr/include/SDL2/SDL_error.h \
@@ -282,7 +281,11 @@ dep/Bullet.d bin/Bullet.o: src/Bullet.cpp /usr/include/stdc-predef.h \
  /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
  /usr/include/SDL2/SDL_version.h /usr/include/SDL2/SDL_locale.h \
  /usr/include/SDL2/SDL_misc.h /usr/include/SDL2/SDL_image.h \
- /usr/include/SDL2/SDL.h
+ /usr/include/SDL2/SDL.h include/Collider.h include/Character.h \
+ /usr/include/c++/16/queue /usr/include/c++/16/deque \
+ /usr/include/c++/16/bits/stl_deque.h /usr/include/c++/16/bits/deque.tcc \
+ /usr/include/c++/16/bits/stl_heap.h /usr/include/c++/16/bits/stl_queue.h \
+ include/Timer.h include/Sound.h /usr/include/SDL2/SDL_mixer.h
 /usr/include/stdc-predef.h:
 include/Bullet.h:
 include/Component.h:
@@ -418,6 +421,18 @@ include/Component.h:
 /usr/include/c++/16/bits/hash_bytes.h:
 /usr/include/c++/16/bits/basic_string.tcc:
 include/Vec2.h:
+/usr/include/c++/16/cmath:
+/usr/include/math.h:
+/usr/include/bits/math-vector.h:
+/usr/include/bits/libm-simd-decl-stubs.h:
+/usr/include/bits/flt-eval-method.h:
+/usr/include/bits/fp-logb.h:
+/usr/include/bits/fp-fast.h:
+/usr/include/bits/mathcalls-macros.h:
+/usr/include/bits/mathcalls-helper-functions.h:
+/usr/include/bits/mathcalls.h:
+/usr/include/bits/mathcalls-narrow.h:
+/usr/include/bits/iscanonical.h:
 include/GameObject.h:
 /usr/include/c++/16/vector:
 /usr/include/c++/16/bits/stl_uninitialized.h:
@@ -508,18 +523,6 @@ include/SDL_include.h:
 /usr/include/bits/stdint-uintn.h:
 /usr/include/bits/stdint-least.h:
 /usr/include/c++/16/math.h:
-/usr/include/c++/16/cmath:
-/usr/include/math.h:
-/usr/include/bits/math-vector.h:
-/usr/include/bits/libm-simd-decl-stubs.h:
-/usr/include/bits/flt-eval-method.h:
-/usr/include/bits/fp-logb.h:
-/usr/include/bits/fp-fast.h:
-/usr/include/bits/mathcalls-macros.h:
-/usr/include/bits/mathcalls-helper-functions.h:
-/usr/include/bits/mathcalls.h:
-/usr/include/bits/mathcalls-narrow.h:
-/usr/include/bits/iscanonical.h:
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h:
 /usr/include/SDL2/SDL_assert.h:
 /usr/include/SDL2/SDL_atomic.h:
@@ -675,3 +678,14 @@ include/SDL_include.h:
 /usr/include/SDL2/SDL_misc.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
+include/Collider.h:
+include/Character.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:
+include/Timer.h:
+include/Sound.h:
+/usr/include/SDL2/SDL_mixer.h:

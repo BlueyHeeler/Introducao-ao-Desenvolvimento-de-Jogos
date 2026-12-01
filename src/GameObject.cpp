@@ -4,6 +4,7 @@
 GameObject::GameObject() : started(false), angleDeg(0.0), isDead(false) {}
 
 GameObject::~GameObject() {
+    Camera::OnObjectDestroyed(this);
     components.clear();
 }
 
@@ -57,5 +58,11 @@ Component* GameObject::GetComponent(std::string type) {
         }
     }
     return nullptr;
+}
+
+void GameObject::NotifyCollision(GameObject& other) {
+    for (size_t i = 0; i < components.size(); i++) {
+        components[i]->NotifyCollision(other);
+    }
 }
 

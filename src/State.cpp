@@ -7,7 +7,15 @@
 #include "Zombie.h"
 #include "Character.h"
 #include "PlayerController.h"
+#include "WaveSpawner.h"
+#include "Collider.h"
+#include "Collision.h"
 #include <algorithm>
+#include <cmath>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 State::State() : quitRequested(false), started(false) {
     // Mapa (TileMap)
@@ -30,6 +38,11 @@ State::State() : quitRequested(false), started(false) {
     AddObject(playerGO);
 
     Camera::Follow(playerGO);
+
+    // WaveSpawner para gerenciar as ondas de Zombies e NPCs
+    GameObject* spawnerGO = new GameObject();
+    spawnerGO->AddComponent(new WaveSpawner(*spawnerGO));
+    AddObject(spawnerGO);
 
     music.Open("Recursos/audio/BGM.wav");
     music.Play();
@@ -77,16 +90,34 @@ void State::Update(float dt) {
         quitRequested = true;
     }
 
-    if (input.KeyPress(SPACE_KEY)) {
-        GameObject* zombieGO = new GameObject();
-        zombieGO->box.x = input.GetMouseX() + Camera::pos.x;
-        zombieGO->box.y = input.GetMouseY() + Camera::pos.y;
-        zombieGO->AddComponent(new Zombie(*zombieGO));
-        AddObject(zombieGO);
-    }
-
     for (size_t i = 0; i < objectArray.size(); i++) {
         objectArray[i]->Update(dt);
+    }
+
+    // Detecção de colisões (cada par testado uma única vez)
+    const float degToRad = static_cast<float>(M_PI / 180.0);
+    for (size_t i = 0; i < objectArray.size(); i++) {
+        if (objectArray[i]->IsDead()) continue;
+        Collider* colliderA = static_cast<Collider*>(objectArray[i]->GetComponent("Collider"));
+        if (colliderA == nullptr) continue;
+
+        for (size_t j = i + 1; j < objectArray.size(); j++) {
+            if (objectArray[j]->IsDead()) continue;
+            Collider* colliderB = static_cast<Collider*>(objectArray[j]->GetComponent("Collider"));
+            if (colliderB == nullptr) continue;
+
+            float angleA = static_cast<float>(objectArray[i]->angleDeg) * degToRad;
+            float angleB = static_cast<float>(objectArray[j]->angleDeg) * degToRad;
+
+            if (Collision::IsColliding(colliderA->box, colliderB->box, angleA, angleB)) {
+                objectArray[i]->NotifyCollision(*objectArray[j]);
+                objectArray[j]->NotifyCollision(*objectArray[i]);
+
+                if (objectArray[i]->IsDead()) break;
+                colliderA = static_cast<Collider*>(objectArray[i]->GetComponent("Collider"));
+                if (colliderA == nullptr) break;
+            }
+        }
     }
 
     for (size_t i = 0; i < objectArray.size(); i++) {
@@ -100,8 +131,9 @@ void State::Update(float dt) {
     if (objectArray.size() > 1) {
         std::stable_sort(objectArray.begin(), objectArray.end(),
             [](const std::shared_ptr<GameObject>& a, const std::shared_ptr<GameObject>& b) {
-                if (a->GetComponent("TileMap") != nullptr) return true;
-                if (b->GetComponent("TileMap") != nullptr) return false;
+                bool aTile = (a->GetComponent("TileMap") != nullptr);
+                bool bTile = (b->GetComponent("TileMap") != nullptr);
+                if (aTile != bTile) return aTile;
                 return (a->box.y + a->box.h) < (b->box.y + b->box.h);
             });
     }

@@ -3,14 +3,25 @@
 #include "GameObject.h"
 #include "SpriteRenderer.h"
 #include "Animator.h"
+#include "Collider.h"
+#include "Bullet.h"
 #include "Gun.h"
 #include "Game.h"
 #include "State.h"
+#include "Camera.h"
+#include <cmath>
 
 Character* Character::player = nullptr;
 
 Character::Character(GameObject& associated, std::string sprite)
-    : Component(associated), speed(0.0f, 0.0f), linearSpeed(200.0f), hp(100), facingLeft(false) {
+    : Component(associated),
+      speed(0.0f, 0.0f),
+      linearSpeed(200.0f),
+      hp(100),
+      damageOnCooldown(false),
+      hitSound("Recursos/audio/Hit1.wav"),
+      deathSound("Recursos/audio/Dead.wav"),
+      facingLeft(false) {
     if (player == nullptr) {
         player = this;
     }
@@ -30,6 +41,7 @@ Character::Character(GameObject& associated, std::string sprite)
 
 Character::~Character() {
     if (player == this) {
+        Camera::Unfollow();
         player = nullptr;
     }
 }
@@ -39,10 +51,53 @@ void Character::Start() {
     State& state = Game::GetInstance().GetState();
     gunGO->AddComponent(new Gun(*gunGO, state.GetObjectPtr(&associated)));
     gun = state.AddObject(gunGO);
+
+    associated.AddComponent(new Collider(associated, Vec2(0.75f, 0.85f), Vec2(0.0f, 4.0f)));
+}
+
+void Character::Damage(int damage) {
+    if (hp <= 0 || damage <= 0) {
+        return;
+    }
+
+    hp -= damage;
+    hitSound.Play(1);
+
+    if (hp <= 0) {
+        hp = 0;
+        deathSound.Play(1);
+        deathTimer.Restart();
+
+        Animator* animator = static_cast<Animator*>(associated.GetComponent("Animator"));
+        if (animator) {
+            animator->SetAnimation("dead");
+        }
+
+        Component* collider = associated.GetComponent("Collider");
+        if (collider) {
+            associated.RemoveComponent(collider);
+        }
+
+        if (!gun.expired()) {
+            gun.lock()->RequestDelete();
+        }
+
+        if (player == this) {
+            Camera::Unfollow();
+        }
+    }
 }
 
 void Character::Update(float dt) {
     Animator* animator = static_cast<Animator*>(associated.GetComponent("Animator"));
+
+    if (damageOnCooldown) {
+        damageCooldown.Update(dt);
+        if (damageCooldown.Get() >= 0.75f) {
+            damageOnCooldown = false;
+        }
+    }
+
     speed = Vec2(0.0f, 0.0f);
     bool moved = false;
 
@@ -76,8 +131,7 @@ void Character::Update(float dt) {
 
     if (moved && (speed.x != 0.0f || speed.y != 0.0f)) {
         // Normaliza o vetor direção e multiplica por linearSpeed para manter velocidade constante
-        float mag = std::sqrt(speed.x * speed.x + speed.y * speed.y);
-        speed = Vec2((speed.x / mag) * linearSpeed, (speed.y / mag) * linearSpeed);
+        speed = speed.Normalized() * linearSpeed;
 
         associated.box.x += speed.x * dt;
         associated.box.y += speed.y * dt;
@@ -104,6 +158,37 @@ bool Character::Is(std::string type) {
     return type == "Character";
 }
 
+void Character::NotifyCollision(GameObject& other) {
+    if (hp <= 0) {
+        return;
+    }
+
+    Bullet* bullet = static_cast<Bullet*>(other.GetComponent("Bullet"));
+    if (bullet != nullptr) {
+        if ((bullet->targetsPlayer && this == player) ||
+            (!bullet->targetsPlayer && this != player)) {
+            Damage(bullet->GetDamage());
+        }
+        return;
+    }
+
+    if (other.GetComponent("Zombie") != nullptr) {
+        if (!damageOnCooldown) {
+            Damage(20);
+            damageOnCooldown = true;
+            damageCooldown.Restart();
+        }
+    }
+}
+
 void Character::Issue(Command task) {
     taskQueue.push(task);
+}
+
+Vec2 Character::GetPosition() const {
+    return associated.box.Center();
+}
+
+bool Character::IsAlive() const {
+    return hp > 0;
 }

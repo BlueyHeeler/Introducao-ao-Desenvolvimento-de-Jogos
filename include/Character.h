@@ -8,6 +8,7 @@
 #include "Component.h"
 #include "Vec2.h"
 #include "Timer.h"
+#include "Sound.h"
 
 class Character : public Component {
 public:
@@ -27,8 +28,12 @@ public:
     void Update(float dt) override;
     void Render() override;
     bool Is(std::string type) override;
+    void NotifyCollision(GameObject& other) override;
 
     void Issue(Command task);
+    void Damage(int damage);
+    Vec2 GetPosition() const;
+    bool IsAlive() const;
 
     static Character* player;
 
@@ -39,6 +44,10 @@ private:
     float linearSpeed;
     int hp;
     Timer deathTimer;
+    Timer damageCooldown;
+    bool damageOnCooldown;
+    Sound hitSound;
+    Sound deathSound;
     bool facingLeft;
 };
 #endif // CHARACTER_H

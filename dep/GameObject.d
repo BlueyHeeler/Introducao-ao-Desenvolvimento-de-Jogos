@@ -127,7 +127,14 @@ dep/GameObject.d bin/GameObject.o: src/GameObject.cpp \
  /usr/include/asm-generic/errno.h /usr/include/asm-generic/errno-base.h \
  /usr/include/bits/types/error_t.h /usr/include/c++/16/bits/charconv.h \
  /usr/include/c++/16/bits/basic_string.tcc include/Component.h \
- include/Rect.h include/Camera.h include/Vec2.h
+ include/Rect.h include/Vec2.h /usr/include/c++/16/cmath \
+ /usr/include/math.h /usr/include/bits/math-vector.h \
+ /usr/include/bits/libm-simd-decl-stubs.h \
+ /usr/include/bits/flt-eval-method.h /usr/include/bits/fp-logb.h \
+ /usr/include/bits/fp-fast.h /usr/include/bits/mathcalls-macros.h \
+ /usr/include/bits/mathcalls-helper-functions.h \
+ /usr/include/bits/mathcalls.h /usr/include/bits/mathcalls-narrow.h \
+ /usr/include/bits/iscanonical.h include/Camera.h
 /usr/include/stdc-predef.h:
 include/GameObject.h:
 /usr/include/c++/16/vector:
@@ -322,5 +329,17 @@ include/GameObject.h:
 /usr/include/c++/16/bits/basic_string.tcc:
 include/Component.h:
 include/Rect.h:
-include/Camera.h:
 include/Vec2.h:
+/usr/include/c++/16/cmath:
+/usr/include/math.h:
+/usr/include/bits/math-vector.h:
+/usr/include/bits/libm-simd-decl-stubs.h:
+/usr/include/bits/flt-eval-method.h:
+/usr/include/bits/fp-logb.h:
+/usr/include/bits/fp-fast.h:
+/usr/include/bits/mathcalls-macros.h:
+/usr/include/bits/mathcalls-helper-functions.h:
+/usr/include/bits/mathcalls.h:
+/usr/include/bits/mathcalls-narrow.h:
+/usr/include/bits/iscanonical.h:
+include/Camera.h:

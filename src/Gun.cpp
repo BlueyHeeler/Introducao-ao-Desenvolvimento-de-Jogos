@@ -4,6 +4,7 @@
 #include "SpriteRenderer.h"
 #include "Animator.h"
 #include "Bullet.h"
+#include "Character.h"
 #include "Game.h"
 #include "State.h"
 #include "InputManager.h"
@@ -42,6 +43,12 @@ void Gun::Update(float dt) {
     }
 
     std::shared_ptr<GameObject> charGO = character.lock();
+    Character* charComp = static_cast<Character*>(charGO->GetComponent("Character"));
+    if (charComp && !charComp->IsAlive()) {
+        associated.RequestDelete();
+        return;
+    }
+
     Animator* animator = static_cast<Animator*>(associated.GetComponent("Animator"));
 
     // Máquina de estados do cooldown (0: pronta, 1: pós-tiro, 2: recarregando, 3: pós-recarga)
@@ -53,11 +60,15 @@ void Gun::Update(float dt) {
 
     switch (cooldownState) {
         case 0: {
-            // Opcional: aponta continuamente para o mouse quando pronta, ou mantém o ângulo
-            InputManager& input = InputManager::GetInstance();
-            Vec2 mousePos(input.GetMouseX() + Camera::pos.x, input.GetMouseY() + Camera::pos.y);
-            Vec2 charCenter(charGO->box.x + charGO->box.w / 2.0f, charGO->box.y + charGO->box.h / 2.0f);
-            angle = std::atan2(mousePos.y - charCenter.y, mousePos.x - charCenter.x);
+            Vec2 charCenter = charGO->box.Center();
+            if (charComp == Character::player) {
+                InputManager& input = InputManager::GetInstance();
+                Vec2 mousePos(input.GetMouseX() + Camera::pos.x, input.GetMouseY() + Camera::pos.y);
+                angle = std::atan2(mousePos.y - charCenter.y, mousePos.x - charCenter.x);
+            } else if (Character::player != nullptr && Character::player->IsAlive()) {
+                Vec2 playerPos = Character::player->GetPosition();
+                angle = std::atan2(playerPos.y - charCenter.y, playerPos.x - charCenter.x);
+            }
             flipped = (std::cos(angle) < 0.0f);
             if (animator) {
                 animator->SetAnimation(flipped ? "idle_flipped" : "idle");
@@ -92,14 +103,12 @@ void Gun::Update(float dt) {
     }
 
     // Posiciona o centro da arma à frente do centro do personagem na direção do ângulo
-    Vec2 charCenter(charGO->box.x + charGO->box.w / 2.0f,
-                    charGO->box.y + charGO->box.h / 2.0f);
+    Vec2 charCenter = charGO->box.Center();
     float offsetDist = 45.0f;
     Vec2 gunCenter(charCenter.x + offsetDist * std::cos(angle),
                    charCenter.y + offsetDist * std::sin(angle));
 
-    associated.box.x = gunCenter.x - associated.box.w / 2.0f;
-    associated.box.y = gunCenter.y - associated.box.h / 2.0f;
+    associated.box.SetCenter(gunCenter);
     associated.angleDeg = angle * (180.0 / M_PI);
 }
 
@@ -112,28 +121,31 @@ bool Gun::Is(std::string type) {
 void Gun::Shoot(Vec2 target) {
     if (cooldownState == 0 && !character.expired()) {
         std::shared_ptr<GameObject> charGO = character.lock();
-        Vec2 charCenter(charGO->box.x + charGO->box.w / 2.0f,
-                        charGO->box.y + charGO->box.h / 2.0f);
+        Character* charComp = static_cast<Character*>(charGO->GetComponent("Character"));
+        bool targetsPlayer = (charComp != Character::player);
 
+        Vec2 charCenter = charGO->box.Center();
         angle = std::atan2(target.y - charCenter.y, target.x - charCenter.x);
         shotSound.Play(1);
         cooldownState = 1;
         cdTimer.Restart();
 
-        // Cria o projétil na ponta do cano da arma
-        GameObject* bulletGO = new GameObject();
-        Bullet* bullet = new Bullet(*bulletGO, angle, 700.0f, 15, 1000.0f);
-        bulletGO->AddComponent(bullet);
-
-        Vec2 gunCenter(associated.box.x + associated.box.w / 2.0f,
-                       associated.box.y + associated.box.h / 2.0f);
+        // Calcula a ponta do cano com base no ângulo atual do tiro
+        float offsetDist = 45.0f;
+        Vec2 gunCenter(charCenter.x + offsetDist * std::cos(angle),
+                       charCenter.y + offsetDist * std::sin(angle));
         float muzzleDist = associated.box.w / 2.0f;
         Vec2 muzzlePos(gunCenter.x + muzzleDist * std::cos(angle),
                        gunCenter.y + muzzleDist * std::sin(angle));
 
-        bulletGO->box.x = muzzlePos.x - bulletGO->box.w / 2.0f;
-        bulletGO->box.y = muzzlePos.y - bulletGO->box.h / 2.0f;
-
+        // Efeito de shotgun: dispara 3 projéteis com leve dispersão angular
+        const float spreads[] = { -0.12f, 0.0f, 0.12f };
+        for (float spread : spreads) {
+            GameObject* bulletGO = new GameObject();
+            Bullet* bullet = new Bullet(*bulletGO, angle + spread, 700.0f, 12, 1000.0f, targetsPlayer);
+            bulletGO->AddComponent(bullet);
+            bulletGO->box.SetCenter(muzzlePos);
             Game::GetInstance().GetState().AddObject(bulletGO);
+        }
     }
 }

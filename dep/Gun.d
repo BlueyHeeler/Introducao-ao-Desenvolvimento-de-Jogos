@@ -288,8 +288,11 @@ dep/Gun.d bin/Gun.o: src/Gun.cpp /usr/include/stdc-predef.h include/Gun.h \
  /usr/include/c++/16/bits/hashtable.h \
  /usr/include/c++/16/bits/hashtable_policy.h \
  /usr/include/c++/16/bits/enable_special_members.h include/Animation.h \
- include/Bullet.h include/Game.h include/State.h include/Music.h \
- include/InputManager.h include/Camera.h
+ include/Bullet.h include/Character.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h include/Game.h include/State.h \
+ include/Music.h include/InputManager.h include/Camera.h
 /usr/include/stdc-predef.h:
 include/Gun.h:
 /usr/include/c++/16/memory:
@@ -693,6 +696,13 @@ include/Animator.h:
 /usr/include/c++/16/bits/enable_special_members.h:
 include/Animation.h:
 include/Bullet.h:
+include/Character.h:
+/usr/include/c++/16/queue:
+/usr/include/c++/16/deque:
+/usr/include/c++/16/bits/stl_deque.h:
+/usr/include/c++/16/bits/deque.tcc:
+/usr/include/c++/16/bits/stl_heap.h:
+/usr/include/c++/16/bits/stl_queue.h:
 include/Game.h:
 include/State.h:
 include/Music.h:
