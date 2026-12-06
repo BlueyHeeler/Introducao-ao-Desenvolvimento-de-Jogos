@@ -9,6 +9,7 @@
 #include "Game.h"
 #include "State.h"
 #include "Camera.h"
+#include <algorithm>
 #include <cmath>
 
 Character* Character::player = nullptr;
@@ -48,7 +49,7 @@ Character::~Character() {
 
 void Character::Start() {
     GameObject* gunGO = new GameObject();
-    State& state = Game::GetInstance().GetState();
+    State& state = Game::GetInstance().GetCurrentState();
     gunGO->AddComponent(new Gun(*gunGO, state.GetObjectPtr(&associated)));
     gun = state.AddObject(gunGO);
 
@@ -133,8 +134,33 @@ void Character::Update(float dt) {
         // Normaliza o vetor direção e multiplica por linearSpeed para manter velocidade constante
         speed = speed.Normalized() * linearSpeed;
 
-        associated.box.x += speed.x * dt;
-        associated.box.y += speed.y * dt;
+        // Limites do mapa: retângulo 1280x1536 começando em (640, 512)
+        const float minX = 640.0f;
+        const float minY = 512.0f;
+        const float maxX = 640.0f + 1280.0f;
+        const float maxY = 512.0f + 1536.0f;
+
+        float nextX = associated.box.x + speed.x * dt;
+        float nextY = associated.box.y + speed.y * dt;
+
+        if (speed.x < 0.0f) {
+            if (associated.box.x >= minX) nextX = std::max(nextX, minX);
+            else nextX = associated.box.x;
+        } else if (speed.x > 0.0f) {
+            if (associated.box.x + associated.box.w <= maxX) nextX = std::min(nextX, maxX - associated.box.w);
+            else nextX = associated.box.x;
+        }
+
+        if (speed.y < 0.0f) {
+            if (associated.box.y >= minY) nextY = std::max(nextY, minY);
+            else nextY = associated.box.y;
+        } else if (speed.y > 0.0f) {
+            if (associated.box.y + associated.box.h <= maxY) nextY = std::min(nextY, maxY - associated.box.h);
+            else nextY = associated.box.y;
+        }
+
+        associated.box.x = nextX;
+        associated.box.y = nextY;
 
         if (speed.x < 0.0f) {
             facingLeft = true;

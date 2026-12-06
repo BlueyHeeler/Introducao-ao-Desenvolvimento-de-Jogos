@@ -3,6 +3,7 @@
 
 // include/Sprite.h
 #pragma once
+#include <memory>
 #include <string>
 #define INCLUDE_SDL
 #define INCLUDE_SDL_IMAGE
@@ -31,7 +32,7 @@ public:
     bool cameraFollower;
 
 private:
-    SDL_Texture* texture;
+    std::shared_ptr<SDL_Texture> texture;
     int width;
     int height;
     int frameCountW;

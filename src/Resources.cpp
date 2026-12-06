@@ -2,78 +2,132 @@
 #include "Game.h"
 #include <iostream>
 
-std::unordered_map<std::string, SDL_Texture*> Resources::imageTable;
-std::unordered_map<std::string, Mix_Music*> Resources::musicTable;
-std::unordered_map<std::string, Mix_Chunk*> Resources::soundTable;
+std::unordered_map<std::string, std::shared_ptr<SDL_Texture>> Resources::imageTable;
+std::unordered_map<std::string, std::shared_ptr<Mix_Music>> Resources::musicTable;
+std::unordered_map<std::string, std::shared_ptr<Mix_Chunk>> Resources::soundTable;
+std::unordered_map<std::string, std::shared_ptr<TTF_Font>> Resources::fontTable;
 
-SDL_Texture* Resources::GetImage(std::string file) 
+std::shared_ptr<SDL_Texture> Resources::GetImage(std::string file)
 {
     const auto found = imageTable.find(file);
-    if (found != imageTable.end()) 
+    if (found != imageTable.end())
         return found->second;
-    SDL_Texture* image = IMG_LoadTexture(Game::GetInstance().GetRenderer(), file.c_str());
-    if (!image) 
+
+    SDL_Texture* rawImage = IMG_LoadTexture(Game::GetInstance().GetRenderer(), file.c_str());
+    if (!rawImage)
     {
         std::cerr << "Erro ao carregar imagem " << file << ": " << IMG_GetError() << '\n';
         return nullptr;
     }
+
+    std::shared_ptr<SDL_Texture> image(rawImage, [](SDL_Texture* ptr) {
+        SDL_DestroyTexture(ptr);
+    });
     imageTable.emplace(file, image);
     return image;
 }
 
-Mix_Music* Resources::GetMusic(std::string file) 
+std::shared_ptr<Mix_Music> Resources::GetMusic(std::string file)
 {
     const auto found = musicTable.find(file);
-    if (found != musicTable.end()) 
+    if (found != musicTable.end())
         return found->second;
-    Mix_Music* music = Mix_LoadMUS(file.c_str());
-    if (!music) 
+
+    Mix_Music* rawMusic = Mix_LoadMUS(file.c_str());
+    if (!rawMusic)
     {
         std::cerr << "Erro ao carregar musica " << file << ": " << Mix_GetError() << '\n';
         return nullptr;
     }
+
+    std::shared_ptr<Mix_Music> music(rawMusic, [](Mix_Music* ptr) {
+        Mix_FreeMusic(ptr);
+    });
     musicTable.emplace(file, music);
     return music;
 }
 
-Mix_Chunk* Resources::GetSound(std::string file) 
+std::shared_ptr<Mix_Chunk> Resources::GetSound(std::string file)
 {
     const auto found = soundTable.find(file);
-    if (found != soundTable.end()) 
+    if (found != soundTable.end())
         return found->second;
-    Mix_Chunk* sound = Mix_LoadWAV(file.c_str());
-    if (!sound)
+
+    Mix_Chunk* rawSound = Mix_LoadWAV(file.c_str());
+    if (!rawSound)
     {
         std::cerr << "Erro ao carregar som " << file << ": " << Mix_GetError() << '\n';
         return nullptr;
     }
+
+    std::shared_ptr<Mix_Chunk> sound(rawSound, [](Mix_Chunk* ptr) {
+        Mix_FreeChunk(ptr);
+    });
     soundTable.emplace(file, sound);
     return sound;
 }
 
-void Resources::ClearImages() 
+std::shared_ptr<TTF_Font> Resources::GetFont(std::string file, int size)
 {
-    for (const auto& entry : imageTable)
-    { 
-        SDL_DestroyTexture(entry.second);
+    const std::string key = file + std::to_string(size);
+    const auto found = fontTable.find(key);
+    if (found != fontTable.end())
+        return found->second;
+
+    TTF_Font* rawFont = TTF_OpenFont(file.c_str(), size);
+    if (!rawFont)
+    {
+        std::cerr << "Erro ao carregar fonte " << file << ": " << TTF_GetError() << '\n';
+        return nullptr;
     }
-    imageTable.clear();
+
+    std::shared_ptr<TTF_Font> font(rawFont, [](TTF_Font* ptr) {
+        TTF_CloseFont(ptr);
+    });
+    fontTable.emplace(key, font);
+    return font;
 }
+
+void Resources::ClearImages()
+{
+    for (auto it = imageTable.begin(); it != imageTable.end(); )
+    {
+        if (it->second.unique())
+            it = imageTable.erase(it);
+        else
+            ++it;
+    }
+}
+
 void Resources::ClearMusics()
 {
-    Mix_HaltMusic();
-    for (const auto& entry : musicTable)
-    { 
-        Mix_FreeMusic(entry.second);
+    for (auto it = musicTable.begin(); it != musicTable.end(); )
+    {
+        if (it->second.unique())
+            it = musicTable.erase(it);
+        else
+            ++it;
     }
-    musicTable.clear();
 }
-void Resources::ClearSounds() 
+
+void Resources::ClearSounds()
 {
-    Mix_HaltChannel(-1);
-    for (const auto& entry : soundTable)
-    { 
-        Mix_FreeChunk(entry.second);
+    for (auto it = soundTable.begin(); it != soundTable.end(); )
+    {
+        if (it->second.unique())
+            it = soundTable.erase(it);
+        else
+            ++it;
     }
-    soundTable.clear();
+}
+
+void Resources::ClearFonts()
+{
+    for (auto it = fontTable.begin(); it != fontTable.end(); )
+    {
+        if (it->second.unique())
+            it = fontTable.erase(it);
+        else
+            ++it;
+    }
 }

@@ -1,20 +1,19 @@
 #include "Game.h"
+#include "TitleState.h"
 #include <exception>
 #include <iostream>
 
-int main(int argc, char** argv) 
+int main(int argc, char** argv)
 {
-    Game* game = nullptr;
     try
     {
-        game = &Game::GetInstance();
-        game->Run();
-        delete game;
+        Game game("Erick Taira - 222011525", 1200, 900);
+        game.Push(new TitleState());
+        game.Run();
     }
     catch (const std::exception& error)
     {
         std::cerr << "Erro ao executar o jogo: " << error.what() << '\n';
-        delete game;
         return 1;
     }
     return 0;

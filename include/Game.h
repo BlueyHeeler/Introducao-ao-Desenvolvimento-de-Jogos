@@ -3,32 +3,42 @@
 
 #define INCLUDE_SDL
 #define INCLUDE_SDL_IMAGE
+#define INCLUDE_SDL_MIXER
+#define INCLUDE_SDL_TTF
 #include "SDL_include.h"
+#include <memory>
+#include <stack>
 #include <string>
 #include <stdio.h>
 #include "State.h"
 
-class Game 
+class Game
 {
+public:
+    Game(std::string title, int width, int height);
+    ~Game();
+
+    static Game& GetInstance();
+    SDL_Renderer* GetRenderer();
+    State& GetCurrentState();
+
+    void Push(State* state);
+    void Run();
+
+    float GetDeltaTime() const;
+
 private:
-    static Game* instance;
-    SDL_Window* window;
-    SDL_Renderer* renderer;
-    State* state;
+    void CalculateDeltaTime();
+
     Uint32 frameStart;
     float dt;
 
-    Game(std::string title, int width, int height);
-    void CalculateDeltaTime();
+    static Game* instance;
 
-public:
-    ~Game();
-    
-    void Run();
-    SDL_Renderer* GetRenderer();
-    State& GetState();
-    float GetDeltaTime() const;
-    static Game& GetInstance(); 
+    State* storedState;
+    SDL_Window* window;
+    SDL_Renderer* renderer;
+    std::stack<std::unique_ptr<State>> stateStack;
 };
 
 #endif // GAME_H

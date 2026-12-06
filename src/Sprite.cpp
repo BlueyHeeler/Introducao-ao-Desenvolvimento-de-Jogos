@@ -18,8 +18,10 @@ Sprite::~Sprite() {}
 
 void Sprite::Open(std::string file) {
     texture = Resources::GetImage(file);
-    SDL_QueryTexture(texture, nullptr, nullptr, &width, &height);
-    SetClip(0, 0, width / frameCountW, height / frameCountH);
+    if (texture) {
+        SDL_QueryTexture(texture.get(), nullptr, nullptr, &width, &height);
+        SetClip(0, 0, width / frameCountW, height / frameCountH);
+    }
 }
 
 void Sprite::SetClip(int x, int y, int w, int h) {
@@ -70,7 +72,9 @@ void Sprite::Render(int x, int y, int w, int h, float angle) {
     dstRect.w = w;
     dstRect.h = h;
 
-    SDL_RenderCopyEx(Game::GetInstance().GetRenderer(), texture, &clipRect, &dstRect, angle, nullptr, flip);
+    if (texture) {
+        SDL_RenderCopyEx(Game::GetInstance().GetRenderer(), texture.get(), &clipRect, &dstRect, angle, nullptr, flip);
+    }
 }
 
 bool Sprite::IsOpen() {

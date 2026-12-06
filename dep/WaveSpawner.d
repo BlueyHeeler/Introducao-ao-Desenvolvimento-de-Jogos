@@ -287,9 +287,11 @@ dep/WaveSpawner.d bin/WaveSpawner.o: src/WaveSpawner.cpp \
  /usr/include/SDL2/SDL_system.h /usr/include/SDL2/SDL_timer.h \
  /usr/include/SDL2/SDL_version.h /usr/include/SDL2/SDL_locale.h \
  /usr/include/SDL2/SDL_misc.h /usr/include/SDL2/SDL_image.h \
- /usr/include/SDL2/SDL.h include/State.h include/Music.h \
- /usr/include/SDL2/SDL_mixer.h include/Camera.h include/Zombie.h \
- include/Sound.h include/Character.h include/AIController.h
+ /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_mixer.h \
+ /usr/include/SDL2/SDL_ttf.h /usr/include/c++/16/stack \
+ /usr/include/c++/16/bits/stl_stack.h include/State.h include/Camera.h \
+ include/Zombie.h include/Sound.h include/Character.h \
+ include/AIController.h
 /usr/include/stdc-predef.h:
 include/WaveSpawner.h:
 /usr/include/c++/16/vector:
@@ -691,9 +693,11 @@ include/SDL_include.h:
 /usr/include/SDL2/SDL_misc.h:
 /usr/include/SDL2/SDL_image.h:
 /usr/include/SDL2/SDL.h:
-include/State.h:
-include/Music.h:
 /usr/include/SDL2/SDL_mixer.h:
+/usr/include/SDL2/SDL_ttf.h:
+/usr/include/c++/16/stack:
+/usr/include/c++/16/bits/stl_stack.h:
+include/State.h:
 include/Camera.h:
 include/Zombie.h:
 include/Sound.h:

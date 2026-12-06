@@ -145,7 +145,7 @@ void Gun::Shoot(Vec2 target) {
             Bullet* bullet = new Bullet(*bulletGO, angle + spread, 700.0f, 12, 1000.0f, targetsPlayer);
             bulletGO->AddComponent(bullet);
             bulletGO->box.SetCenter(muzzlePos);
-            Game::GetInstance().GetState().AddObject(bulletGO);
+            Game::GetInstance().GetCurrentState().AddObject(bulletGO);
         }
     }
 }

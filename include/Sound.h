@@ -3,6 +3,7 @@
 
 #define INCLUDE_SDL_MIXER
 #include "SDL_include.h"
+#include <memory>
 #include <string>
 
 class Sound
@@ -16,7 +17,7 @@ public:
     void Open(std::string file);
     bool IsOpen();
 private:
-    Mix_Chunk* chunk;
+    std::shared_ptr<Mix_Chunk> chunk;
     int channel;
 };
 #endif
